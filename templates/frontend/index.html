@@ -2886,12 +2886,25 @@ and accessories, created with care and prayers at Zuzanne.{% endblock %}
 /* ===== HERO: communion slide (desktop) ===== */
 @media (min-width: 992px) {
     .zuz-hero-slider .swiper-slide .slide-bg.slide-bg-girl {
-        --girl-y: 65%;      /* kooduthal = kutti mukalilekk (0% - 100%) */
-        --girl-zoom: 1.04;  /* kooduthal = kutti valathekk */
+        --girl-y: 65%;      
+        --girl-zoom: 1.04;  
         background-size: cover;
         background-position: 50% var(--girl-y);
         transform-origin: left bottom;
         transform: scale(var(--girl-zoom)) !important;
+    }
+}
+
+/* Slide 3 only - Mobile image positioning */
+@media (max-width: 767px) {
+    .zuz-hero-slider .slide-bg-slide3 {
+        background-position: 70% 20% !important;
+        background-size: cover !important;
+    }
+
+    /* Slide 3 - Move text down on mobile */
+    .zuz-hero-content-slide3 {
+        transform: translateY(65px);
     }
 }
 
@@ -3154,10 +3167,10 @@ and accessories, created with care and prayers at Zuzanne.{% endblock %}
 
             <!-- Slide 3 -->
             <div class="swiper-slide">
-                <div class="slide-bg slide-bg-girl"
+                <div class="slide-bg slide-bg-slide3"
                     style="background-image: url('{% static 'frontend/assets/images/hero-section/img3.webp' %}');"></div>
                 <div class="container">
-                    <div class="zuz-hero-content zuz-hero-content-left">
+                    <div class="zuz-hero-content zuz-hero-content-left zuz-hero-content-slide3">
                         <span class="zuz-hero-label">SACRED CELEBRATIONS</span>
                         <h1 class="zuz-hero-title">Cherish Every<br>Holy Moment</h1>
                         <div class="zuz-hero-actions">
