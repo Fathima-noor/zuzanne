@@ -2883,6 +2883,20 @@ and accessories, created with care and prayers at Zuzanne.{% endblock %}
         padding: 0 20px 40px !important;
     }
 }
+/* ===== HERO: communion slide (desktop) ===== */
+@media (min-width: 992px) {
+    .zuz-hero-slider .swiper-slide .slide-bg.slide-bg-girl {
+        --girl-y: 65%;      /* kooduthal = kutti mukalilekk (0% - 100%) */
+        --girl-zoom: 1.04;  /* kooduthal = kutti valathekk */
+        background-size: cover;
+        background-position: 50% var(--girl-y);
+        transform-origin: left bottom;
+        transform: scale(var(--girl-zoom)) !important;
+    }
+}
+
+</style>
+
 </style>
 <script>
     // ====== Sticky Header Scroll Behaviour ======
@@ -3138,10 +3152,10 @@ and accessories, created with care and prayers at Zuzanne.{% endblock %}
                 </div>
             </div>
 
-            <!-- Slide 3 (optional - add more as needed) -->
+            <!-- Slide 3 -->
             <div class="swiper-slide">
-                <div class="slide-bg"
-                    style="background-image: url('{% static 'frontend/assets/images/hero-section/img5.jpeg' %}');"></div>
+                <div class="slide-bg slide-bg-girl"
+                    style="background-image: url('{% static 'frontend/assets/images/hero-section/img3.webp' %}');"></div>
                 <div class="container">
                     <div class="zuz-hero-content zuz-hero-content-left">
                         <span class="zuz-hero-label">SACRED CELEBRATIONS</span>
