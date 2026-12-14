@@ -2898,19 +2898,43 @@ and accessories, created with care and prayers at Zuzanne.{% endblock %}
 /* Slide 3 only - Mobile image positioning */
 @media (max-width: 767px) {
     .zuz-hero-slider .slide-bg-slide3 {
-        background-position: 70% 20% !important;
+        background-position: 68% 20% !important;  /* img5_wide.jpg */
         background-size: cover !important;
     }
 
     /* Slide 3 - Move text down on mobile */
     .zuz-hero-content-slide3 {
-        transform: translateY(65px);
+        transform: translateY(30px);
+    }
+}
+
+/* ===== HERO: same size + same alignment (mobile/tablet) ===== */
+@media (max-width: 991px) {
+    section.zuz-hero-slider.zuz-hero-slider,
+    section.zuz-hero-slider.zuz-hero-slider .swiper-wrapper,
+    section.zuz-hero-slider.zuz-hero-slider .swiper-slide.swiper-slide {
+        height: min(140vw, 100svh) !important;
+        min-height: min(140vw, 100svh) !important;
+    }
+
+    section.zuz-hero-slider.zuz-hero-slider .swiper-slide.swiper-slide {
+        align-items: flex-end !important;
+    }
+
+    section.zuz-hero-slider.zuz-hero-slider .swiper-slide.swiper-slide .container {
+        padding: 0 20px 40px !important;
+    }
+
+    section.zuz-hero-slider .zuz-hero-content.zuz-hero-content {
+        transform: none !important;
+        margin: 0 auto;
+        text-align: center;
     }
 }
 
 </style>
 
-</style>
+
 <script>
     // ====== Sticky Header Scroll Behaviour ======
     var zuzStickyHeader = document.getElementById('zuzStickyHeader');
@@ -3167,8 +3191,8 @@ and accessories, created with care and prayers at Zuzanne.{% endblock %}
 
             <!-- Slide 3 -->
             <div class="swiper-slide">
-                <div class="slide-bg slide-bg-slide3"
-                    style="background-image: url('{% static 'frontend/assets/images/hero-section/img3.webp' %}');"></div>
+                <div class="slide-bg slide-bg-girl slide-bg-slide3"
+                    style="background-image: url('{% static 'frontend/assets/images/hero-section/img4.webp' %}');"></div>
                 <div class="container">
                     <div class="zuz-hero-content zuz-hero-content-left zuz-hero-content-slide3">
                         <span class="zuz-hero-label">SACRED CELEBRATIONS</span>
@@ -4473,7 +4497,7 @@ and accessories, created with care and prayers at Zuzanne.{% endblock %}
                         var heroSwiper = new Swiper('.hero-carousel', {
     slidesPerView: 1,
     loop: true,
-    autoHeight: window.innerWidth <= 991,   // mobile only: hero follows the active slide's height
+    autoHeight: false,   // mobile only: hero follows the active slide's height
     speed: 600,  // Faster transition (was 1000)Faster transition (was 1000)
                             effect: 'fade',
                             fadeEffect: {
