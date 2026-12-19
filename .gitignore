@@ -16,14 +16,15 @@ ENV/
 db.sqlite3
 
 # User uploads
-# media/
+media/
 
 # Static files (collected)
 staticfiles/
+settings_sqlite.py
 
 # Environment variables
 .env
-.env.*
+
 
 # Logs
 *.log
@@ -42,3 +43,9 @@ htmlcov/
 .idea/
 
 static/*.mp4
+
+# Backup files
+sqlite_backup.json
+
+# Python virtual environments
+.venv/

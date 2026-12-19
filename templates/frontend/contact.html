@@ -226,8 +226,43 @@
     <!-- Contact Form Section End -->
 {% endblock %}
 
+{% comment %} {% block extra_js %}
+<script>
+  new WOW({ offset: 250, mobile: true, live: true }).init();
+</script>
+{% endblock %} {% endcomment %}
+
+
+
 {% block extra_js %}
 <script>
   new WOW({ offset: 250, mobile: true, live: true }).init();
+
+  document.addEventListener("DOMContentLoaded", function () {
+      const form = document.querySelector('.contact-form form');
+
+      if (!form) return;
+
+      form.addEventListener("submit", function () {
+          const firstName = form.querySelector('[name="first_name"]').value;
+          const lastName = form.querySelector('[name="last_name"]').value;
+          const phone = form.querySelector('[name="phone"]').value;
+          const email = form.querySelector('[name="email"]').value;
+          const message = form.querySelector('[name="message"]').value;
+
+          const whatsappMessage =
+              "New Website Enquiry\n\n" +
+              "Name: " + firstName + " " + lastName + "\n" +
+              "Phone: " + phone + "\n" +
+              "Email: " + email + "\n" +
+              "Message: " + message;
+
+          const whatsappURL =
+              "https://wa.me/919048400006?text=" +
+              encodeURIComponent(whatsappMessage);
+
+          window.open(whatsappURL, "_blank");
+      });
+  });
 </script>
 {% endblock %}
